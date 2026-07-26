@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+backend/venv/
+venv/
+
+# Environment Variables & Secrets
+.env
+backend/.env
+*.env
+
+# Local Databases
+*.db
+backend/*.db
+backend/resume_copilot.db
+
+# Build & Cache
+dist/
+.vite/
+__pycache__/
+*.pyc
+*.pyo
+
+# Uploaded Files
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# IDE & OS Files
+.DS_Store
+Thumbs.db

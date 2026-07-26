@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 248, 250, 252;      /* Slate-50 */
+    --foreground: 15, 23, 42;          /* Slate-900 */
+    
+    --card: 255, 255, 255;            /* White */
+    --card-foreground: 15, 23, 42;
+    
+    --primary: 9, 9, 11;               /* Dark Slate */
+    --primary-foreground: 255, 255, 255;
+    
+    --secondary: 241, 245, 249;        /* Slate-100 */
+    --secondary-foreground: 15, 23, 42;
+    
+    --muted: 100, 116, 139;            /* Slate-500 */
+    --muted-foreground: 100, 116, 139;
+    
+    --accent: 241, 245, 249;
+    --accent-foreground: 15, 23, 42;
+    
+    --border: 226, 232, 240;           /* Slate-200 */
+    --input: 226, 232, 240;
+    --ring: 15, 23, 42;
+    
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 9, 9, 11;            /* Zinc-950 */
+    --foreground: 250, 250, 250;       /* Zinc-50 */
+    
+    --card: 18, 18, 20;                /* Zinc-900 */
+    --card-foreground: 250, 250, 250;
+    
+    --primary: 250, 250, 250;          /* White */
+    --primary-foreground: 9, 9, 11;
+    
+    --secondary: 27, 27, 30;           /* Zinc-800 */
+    --secondary-foreground: 250, 250, 250;
+    
+    --muted: 113, 113, 122;            /* Zinc-500 */
+    --muted-foreground: 161, 161, 170;
+    
+    --accent: 27, 27, 30;
+    --accent-foreground: 250, 250, 250;
+    
+    --border: 39, 39, 42;              /* Zinc-800 */
+    --input: 39, 39, 42;
+    --ring: 250, 250, 250;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased font-sans transition-colors duration-300;
+  }
+}
+
+/* Glassmorphism custom classes */
+.glass {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.dark .glass {
+  background: rgba(18, 18, 20, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-muted/20 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted/40;
+}
